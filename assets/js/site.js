@@ -56,7 +56,7 @@
     root.style.setProperty('--field', d.field); root.style.setProperty('--on', d.on);
     root.style.setProperty('--off', d.on === '#fff' ? '#0b0c12' : '#fff'); tint.content = d.field;
     words[0].textContent = w[0]; words[1].textContent = w[1];
-    $('#name').textContent = byId[work(cur)].dataset.title; $('#full').dataset.work = work(cur);
+    $('#now').textContent = byId[work(cur)].dataset.title; $('#full').dataset.work = work(cur);
     hero.classList.remove('is-cut');
     if (!first) { void hero.offsetWidth; hero.classList.add('is-cut'); }
     deck.classList.toggle('is-wide', +cards[cur].style.getPropertyValue('--ar') > 1);
@@ -141,12 +141,16 @@
 
   /* ---------- live channel numbers (saved every day by .github/workflows/channel.yml) ---------- */
   const compact = (n) => (n >= 1e6 ? `${(Math.floor(n / 1e4) / 100).toFixed(2)}M` : n >= 1000 ? `${Math.floor(n / 1000)}K` : String(n));
+  const put = (k, v) => $$(`[data-n=${k}]`).forEach((el) => { el.textContent = v; });
   const big = $('.num__big');
   let viewsNow = +big.textContent.replace(/\D/g, ''), counted = calm;
   function numbers(d) {
     if (!(d && d.views > 0 && Array.isArray(d.top) && d.top.length > 2)) return;
     viewsNow = d.views;
     if (counted) big.textContent = d.views.toLocaleString('en-US');
+    put('videos', d.videos); put('past', d.top.filter((v) => v.views >= 1e5).length);
+    const m = /^([\d.,]+)([KM]?)$/.exec(d.subscribers || '');
+    if (m) put('times', Math.floor(d.top[0].views / (parseFloat(m[1].replace(/,/g, '')) * { '': 1, K: 1e3, M: 1e6 }[m[2]])));
     $$('#rows button').forEach((b, i) => {
       const v = d.top[i];
       $('b', b).textContent = compact(v.views);
@@ -182,30 +186,81 @@
     });
   }
 
-  /* ---------- all work ---------- */
-  const all = $('#all');
-  const lock = () => root.classList.toggle('no-scroll', !!$('dialog[open]'));
-  const openAll = () => { if (all.open) return; all.showModal(); lock(); run(); history.pushState({ all: true }, '', home); };
-  $('[data-all]').addEventListener('click', openAll);
-  $('[data-shut]').addEventListener('click', () => all.close());
-  all.addEventListener('close', () => { lock(); run(); if (history.state && history.state.all) history.replaceState({ shut: true }, '', home); });
+  const lock = () => root.classList.toggle('no-scroll', player.open);
+
+  /* ---------- menu, active section, scroll progress ---------- */
+  const nav = $('#nav'), burger = $('#burger');
+  const bar = $('#bar');
+  const menu = (open) => { bar.classList.toggle('is-menu', open); nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => menu(burger.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
+
+  const links = $$('a', nav), parts = links.map((a) => $(a.getAttribute('href')));
+  let queued = false;
+  const onScroll = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.classList.toggle('is-over', $('#results').getBoundingClientRect().top > 70);
+    let cur = -1;
+    parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    if (scrollY >= max - 4) cur = parts.length - 1;
+    links.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- silent previews (made on first use) ---------- */
   function preview(host, on) {
-    if (!host.dataset.pv || calm || saver) return;
+    if (!host || !host.dataset.pv || calm || saver) return;
     let v = $('video', host);
     if (!on) { if (v) { v.classList.remove('on'); v.pause(); } return; }
     if (!v) {
       v = document.createElement('video');
-      v.className = 'pv'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
-      v.src = host.dataset.pv; v.addEventListener('playing', () => { if (!v.paused) v.classList.add('on'); });
-      host.append(v);
-    } else if (v.readyState > 2) v.classList.add('on');
+      v.className = 'pv'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.src = host.dataset.pv;
+      v.addEventListener('playing', () => { if (!v.paused) v.classList.add('on'); });
+      host.append(v); const go = $('.go', host); if (go) host.append(go);
+    } else if (!v.paused) return;
+    else if (v.readyState > 2) v.classList.add('on');
     v.play().catch(() => {});
   }
-  if (mouse) $$('.tile[data-pv]').forEach((t) => { t.addEventListener('pointerenter', () => preview(t, true)); t.addEventListener('pointerleave', () => preview(t, false)); });
+  const tiles = $$('.tile[data-pv]');
+  if (mouse) {
+    tiles.forEach((t) => {
+      if (t.closest('.feat')) return;
+      t.addEventListener('pointerenter', () => preview(t, true));
+      t.addEventListener('pointerleave', () => preview(t, false));
+      t.addEventListener('focus', () => preview(t, true));
+      t.addEventListener('blur', () => preview(t, false));
+    });
+  }
+  /* the featured reel shows its poster first, then plays while it stays on screen */
+  const feat = $('.feat .tile');
+  let dwell = 0;
+  new IntersectionObserver(([e]) => {
+    clearTimeout(dwell);
+    if (e.intersectionRatio > 0.55) dwell = setTimeout(() => preview(feat, !player.open), 1600);
+    else preview(feat, false);
+  }, { threshold: [0, 0.56] }).observe(feat);
+
+  /* the After Effects card loops real motion graphics while it is on screen */
+  const loops = new IntersectionObserver((es) => es.forEach((e) => preview(e.target, e.isIntersecting && !player.open)), { threshold: 0.35 });
+  $$('.tool__pic[data-pv]').forEach((p) => loops.observe(p));
+
+  /* ---------- filters ---------- */
+  const chips = $$('[data-filter]');
+  const filter = (f) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.filter === f));
+    $$('[data-group]').forEach((g) => { g.hidden = f !== 'all' && g.dataset.group !== f; });
+    onScroll();
+  };
+  chips.forEach((c) => c.addEventListener('click', () => filter(c.dataset.filter)));
+  $$('[data-filter-link]').forEach((a) => a.addEventListener('click', () => filter(a.dataset.filterLink)));
 
   /* ---------- player: previous / next, arrow keys, shareable links ---------- */
   const player = $('#player'), stage = $('#stage'), link = $('#playerLink');
-  const list = [...$$('.all .tile'), ...$$('#rows button')];
+  const list = [$('.feat .tile'), ...$$('.grid .tile'), ...$$('#rows button')];
   const byId = Object.fromEntries(list.map((b) => [b.dataset.work, b]));
   const home = location.pathname + location.search;
   let id = null;
@@ -255,7 +310,7 @@
     if (history.state && history.state.work) history.replaceState({ shut: true }, '', home);
     run();
   });
-  addEventListener('popstate', () => { if (player.open) shut(); else if (all.open) all.close(); });
+  addEventListener('popstate', () => { if (player.open) shut(); });
   const step = (n) => {
     const i = list.indexOf(byId[id]);
     const w = list[(Math.max(0, i) + n + list.length) % list.length].dataset.work;
@@ -282,68 +337,65 @@
     clearTimeout(btn.t); btn.t = setTimeout(() => (btn.textContent = old), 1800);
   }
   $('#playerCopy').addEventListener('click', (e) => copy(`${location.origin}${location.pathname}#watch=${id}`, e.currentTarget));
+  $('#copyMail').addEventListener('click', (e) => copy(e.currentTarget.dataset.copy, e.currentTarget));
 
-  /* ---------- contact: one sentence to fill in ---------- */
-  const form = $('#form'), status = $('#status'), send = $('#send'), f = form.elements, like = $('#like');
-  const need = $$('[required]', form), ruler = document.createElement('span');
-  ruler.className = 'sr'; ruler.style.cssText = 'width:auto;font:inherit;letter-spacing:inherit'; ruler.setAttribute('aria-hidden', 'true'); $('.say').append(ruler);
-  /* every blank is as wide as its words, so the sentence always reads like a sentence */
-  const fit = (el) => {
-    if (el.tagName === 'TEXTAREA') { el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 3}px`; return; }
-    ruler.style.fontWeight = el.value || el.tagName === 'SELECT' ? '' : 300;
-    ruler.textContent = el.tagName === 'SELECT' ? el.selectedOptions[0].textContent : el.value || el.placeholder;
-    const pad = el.tagName === 'SELECT' ? 0.86 : 0.24;
-    el.style.setProperty('--len', `calc(${Math.ceil(ruler.getBoundingClientRect().width)}px + ${pad}em)`);
-  };
-  const blanks = $$('.say input, .say select, .say textarea');
-  const fitAll = () => blanks.forEach(fit);
-  const plan = () => { $('#plan').textContent = f.project_type.selectedOptions[0].dataset.plan; };
-  blanks.forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { fit(el); el.removeAttribute('aria-invalid'); if (!$('[aria-invalid]', form)) status.textContent = ''; if (el === f.project_type) plan(); }));
-  f.message.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
-  addEventListener('resize', () => { fitAll(); clock(); });
-  if (document.fonts) document.fonts.ready.then(fitAll);
-  fitAll(); plan();
-
-  /* "I want one like this" carries the edit on screen into the sentence */
+  /* ---------- contact ---------- */
+  const form = $('#form'), status = $('#status'), send = $('#send');
+  const need = $$('[required]', form);
+  $$('[data-type]').forEach((a) => a.addEventListener('click', () => {
+    form.project_type.value = a.dataset.type; mark(form.project_type, true);
+    if (a.dataset.length) { form.video_length.value = a.dataset.length; mark(form.video_length, true); }
+  }));
+  /* "I want one like this" brings the edit on screen into the brief */
+  const KIND = { 'a reel': [1, 1], 'a YouTube film': [2, 3], 'a thumbnail': [3, 4] };
+  let filled = '';
   $('#want').addEventListener('click', () => {
-    const c = cards[cur], opt = [...f.project_type.options].find((o) => o.textContent === c.dataset.kind);
-    if (opt) { f.project_type.value = opt.value; fit(f.project_type); plan(); }
-    like.value = byId[work(cur)].dataset.title; $('#likeBtn').textContent = `“${like.value}”`; $('#likeBtn').setAttribute('aria-label', `${like.value}. Remove this example`); $('#likeWrap').hidden = false;
+    const [t, l] = KIND[cards[cur].dataset.kind], box = form.message;
     touched = true;
-    if (mouse) setTimeout(() => f.name.focus({ preventScroll: true }), 700);
+    form.project_type.selectedIndex = t; mark(form.project_type, true);
+    form.video_length.selectedIndex = l; mark(form.video_length, true);
+    if (!box.value.trim() || box.value === filled) { filled = `I want one like “${byId[work(cur)].dataset.title}”. `; box.value = filled; mark(box, true); }
   });
-  $('#likeBtn').addEventListener('click', () => { like.value = ''; $('#likeWrap').hidden = true; f.project_type.focus(); });
-
+  function mark(el, ok) {
+    ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true');
+    $(`#${el.id}-e`).textContent = ok ? '' : el.dataset.msg;
+  }
+  need.forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => mark(el, true)));
+  const say = (cls, text) => { status.className = `status ${cls}`; status.textContent = text; };
   function valid() {
-    const bad = need.filter((el) => { const ok = !!el.value.trim(); ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); return !ok; });
-    if (!bad.length) { status.textContent = ''; return true; }
-    const w = bad.map((el) => el.dataset.miss);
-    status.textContent = `Still missing: ${w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0]}.`; bad[0].focus();
-    return false;
+    const bad = need.filter((el) => { const ok = !!el.value.trim(); mark(el, ok); return !ok; });
+    if (bad.length) { bad[0].focus(); say('bad', 'Please complete the highlighted fields before sending.'); }
+    else say('', '');
+    return !bad.length;
   }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!valid()) return;
-    send.disabled = true; send.textContent = 'Sending…';
+    send.disabled = true; send.textContent = 'Sending inquiry...';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
       const out = await res.json();
       if (!res.ok || !out.success) throw new Error(out.message);
-      form.reset(); like.value = ''; $('#likeWrap').hidden = true; fitAll(); plan();
-      status.textContent = 'Got it. I’ll reply to you soon.';
+      form.reset();
+      say('ok', 'Inquiry sent. Yash will review your brief and reply shortly.');
     } catch {
-      status.textContent = 'That didn’t send. Your words are still here: try again, or use WhatsApp.';
-    } finally { send.disabled = false; send.textContent = 'Send it'; }
+      say('bad', 'The inquiry did not go through. Your details are still here: try again, or use Send on WhatsApp.');
+    } finally {
+      send.disabled = false; send.textContent = 'Send inquiry';
+    }
   });
   $('#sendWa').addEventListener('click', () => {
     if (!valid()) return;
-    const v = (k) => f[k].value.trim(), t = (k) => f[k].selectedOptions[0].textContent;
-    const text = `Hi Yash, I'm ${v('name')}. I need ${t('project_type')}${like.value ? ` like "${like.value}"` : ''} ${t('deadline')}. It's about ${v('message')}.${v('footage_link') ? ` Footage: ${v('footage_link')}` : ''} Reply to me on ${v('contact_handle')}.`;
+    const f = form.elements;
+    const text = [`Hi Yash, I'm ${f.name.value.trim()}.`, `Project: ${f.project_type.value}`, `Length: ${f.video_length.value}`,
+      f.footage_link.value.trim() && `Footage: ${f.footage_link.value.trim()}`, `Reply to: ${f.contact_handle.value.trim()}`, '', f.message.value.trim()]
+      .filter((l) => l !== false && l !== undefined && l !== null).filter((l, i, a) => l !== '' || i === a.length - 2).join('\n');
     window.open(`https://wa.me/919421641610?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 
   /* ---------- start ---------- */
   if (calm || saver) cards.forEach((c) => { if (c.dataset.clip) $('img', c).src = `assets/posters/${$('button', c).dataset.work}.webp?v=2`; });
+  addEventListener('resize', clock);
   paint(true); setWanted(wanted); requestAnimationFrame(tick);
   const shared = location.hash.match(/^#watch=([\w-]+)$/);
   if (shared && byId[shared[1]]) {

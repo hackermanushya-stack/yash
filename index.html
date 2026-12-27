@@ -20,22 +20,30 @@
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/posters/bankpo.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/site.css?v=67ecd9bb">
-  <script src="assets/js/site.js?v=c827b6ee" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=3ce664c3">
+  <script src="assets/js/site.js?v=4c915611" defer></script>
 </head>
 <body id="top">
   <a href="#contact" class="skip">Skip to contact</a>
+
+  <header class="top is-over" id="bar">
+    <a href="#top" class="mark">Mr.khalokar</a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#results">Results</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#work">Work</a>
+      <a href="#tools">Tools</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn--small">Let’s talk</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+  </header>
 
   <main>
     <!-- One edit at a time: a stack of real edits you flick through. The page takes the colour of the card on top. -->
     <section class="hero" id="hero" aria-labelledby="h1">
       <span class="wipe" id="wipe" aria-hidden="true"></span>
-      <header class="top">
-        <a href="#top" class="mark">Mr.khalokar</a>
-        <button type="button" class="plain" data-all>All work</button>
-        <a href="#contact" class="btn btn--small">Let’s talk</a>
-      </header>
-
       <div class="copy">
         <h1 id="h1"><span class="sr">Edits that hold attention.</span><span aria-hidden="true">Edits that <b id="phrase"><span>hold</span> <span>attention.</span></b></span></h1>
         <p class="who">Yash Khalokar, video editor and motion designer</p>
@@ -69,7 +77,7 @@
             <button type="button" class="ico" id="play" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button>
             <button type="button" class="ico" id="sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z"/><path class="on" d="M13.5 6.5a5 5 0 0 1 0 7M15.8 4a8.4 8.4 0 0 1 0 12"/><path class="off" d="m13.6 7.4 5 5m0-5-5 5"/></svg></button>
             <button type="button" class="ico" id="skip" aria-label="Next edit"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M3 10h13M10.5 4.5 16 10l-5.500 5.500"/></svg></button>
-            <p id="name" aria-live="polite"></p>
+            <p id="now" aria-live="polite"></p>
             <button type="button" class="plain" id="full" data-work="bankpo">Watch in full</button>
           </div>
         </div>
@@ -87,62 +95,210 @@
         <li><button type="button" data-work="hit2" data-title="IBPS Clerk salary after 10 years" data-yt="tPElq6hsCgc" data-short="1"><b>335K</b><span>IBPS Clerk salary after 10 years</span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></button></li>
         <li><button type="button" data-work="hit3" data-title="How IBPS really sets the paper" data-yt="pn_z4EIK_4c" data-short="0"><b>285K</b><span>How IBPS really sets the paper</span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></button></li>
       </ul>
+      <dl class="facts">
+        <div><dt>more views on my top video than my channel has subscribers</dt><dd><span data-n="times">84</span>×</dd></div>
+        <div><dt>videos past 100,000 views each</dt><dd data-n="past">5</dd></div>
+        <div><dt>videos published, long and short</dt><dd data-n="videos">101</dd></div>
+      </dl>
       <img class="peek" id="peek" alt="" aria-hidden="true" hidden>
     </section>
 
-    <section class="talk" id="contact" aria-labelledby="h-talk">
-      <h2 id="h-talk" class="sr">Tell me about your video</h2>
-      <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="128afa25-dc06-4d15-9e3a-16521c170424">
-        <input type="hidden" name="subject" value="New Video Project Inquiry - Mr.khalokar">
-        <input type="hidden" name="from_name" value="Mr.khalokar">
-        <input type="hidden" name="like_this_edit" id="like" value="">
-        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
-        <p class="say">
-          Hi Yash, I’m <input id="f-name" name="name" required autocomplete="name" placeholder="your name" aria-label="Your name" data-miss="your name">.
-          I need <select id="f-type" name="project_type" aria-label="What you need"><option value="Short-Form Reels &amp; Shorts" data-plan="A reel takes 3 to 4 working days, with 2 rounds of changes.">a reel</option><option value="YouTube Long-Form Video" data-plan="A film takes 4 to 5 days, with a thumbnail and 2 rounds of changes.">a YouTube film</option><option value="Thumbnail &amp; Visual Packaging" data-plan="Send the video or just the idea. I design the thumbnail around it.">a thumbnail</option><option value="Content Strategy &amp; Channel Direction" data-plan="Topics, hooks and packaging, planned with you.">a content plan</option><option value="Full Channel Retainer" data-plan="Shorts and long videos every week, and a direct line to me.">a monthly editor</option></select>
-          <span id="likeWrap" hidden>like <button type="button" id="likeBtn"></button></span>
-          <select id="f-when" name="deadline" aria-label="When you need it"><option value="This week">this week</option><option value="Within two weeks" selected>within two weeks</option><option value="This month">this month</option><option value="No rush">whenever it’s ready</option></select>.
-          <label for="f-idea">It’s about</label> <textarea id="f-idea" name="message" rows="1" required placeholder="the video in one line" data-miss="what the video is about"></textarea>
-          <span class="nb">Footage: <input id="f-link" name="footage_link" inputmode="url" autocomplete="off" placeholder="a link, if you have it" aria-label="Footage link, optional">.</span>
-          <span class="nb">Reply to me on <input id="f-reach" name="contact_handle" required autocomplete="email" autocapitalize="none" placeholder="email or phone" aria-label="Email or phone" data-miss="where to reply"></span>
-        </p>
-        <p class="plan" id="plan" aria-live="polite"></p>
+    <section class="tint feat" id="showcase" aria-labelledby="h-show">
+      <div class="feat__pic">
+        <button type="button" class="tile" style="--ar:9/16" data-work="featured" data-title="Rebuilding from zero, in 76 seconds" data-yt="Hw-QpfJNj8M" data-pv="assets/previews/featured.mp4" aria-label="Play Rebuilding from zero, in 76 seconds"><img src="assets/posters/featured.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button>
+      </div>
+      <div>
+        <p class="kick">Motion design and typography</p>
+        <h2 id="h-show">Money advice <b>that moves.</b></h2>
+        <p class="lead">Every caption lands with the voice. Every idea is drawn, not just said.</p>
         <div class="send">
-          <button type="submit" class="btn" id="send">Send it</button>
-          <button type="button" class="btn btn--line" id="sendWa">Send on WhatsApp</button>
+          <button type="button" class="btn" data-work="featured" data-title="Rebuilding from zero, in 76 seconds" data-yt="Hw-QpfJNj8M">Play featured edit</button>
+          <a href="#work" class="btn btn--line">Browse all work</a>
         </div>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-      </form>
-      <footer>
-        <p>© <span id="yr">2026</span> Mr.khalokar. Cut in Premiere Pro, moved in After Effects, packaged in Photoshop.</p>
-        <p class="ways"><a href="mailto:yashpkhalokar@gmail.com">yashpkhalokar@gmail.com</a><a href="https://wa.me/919421641610?text=Hi%20Yash,%20I'd%20like%20to%20discuss%20a%20video%20project" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.youtube.com/@mr.khalokar" target="_blank" rel="noopener">YouTube ↗</a></p>
-      </footer>
+      </div>
     </section>
-  </main>
 
-  <dialog class="all" id="all" aria-labelledby="h-all">
-    <div class="all__top"><h2 id="h-all">All work</h2><button type="button" class="btn btn--small" data-shut>Close</button></div>
-    <h3>Reels</h3>
-    <ul class="grid grid--v">
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="featured" data-title="Rebuilding from zero, in 76 seconds" data-yt="Hw-QpfJNj8M" data-pv="assets/previews/featured.mp4" aria-label="Play Rebuilding from zero, in 76 seconds"><img src="assets/posters/featured.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>Rebuilding from zero, in 76 seconds</p></li>
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="policy" data-title="Bank commission, explained in 57 seconds" data-yt="hXdRMqRqCuk" data-pv="assets/previews/policy.mp4" aria-label="Play Bank commission, explained in 57 seconds"><img src="assets/posters/policy.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>Bank commission, explained in 57 seconds</p></li>
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="tech" data-title="An AI workflow in 32 seconds" data-yt="ahJT6WyDSCA" data-pv="assets/previews/tech.mp4" aria-label="Play An AI workflow in 32 seconds"><img src="assets/posters/tech.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>An AI workflow in 32 seconds</p></li>
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="keynote" data-title="A keynote, cut to 34 seconds" data-drive="1uTJ91jRIcFM4RYeFOO2IS2Oq5MTfx7CJ" data-pv="assets/previews/keynote.mp4" aria-label="Play A keynote, cut to 34 seconds"><img src="assets/posters/keynote.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>A keynote, cut to 34 seconds</p></li>
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="advisory" data-title="New bank rules, made simple" data-yt="OmxXVyEqRWg" data-pv="assets/previews/advisory.mp4" aria-label="Play New bank rules, made simple"><img src="assets/posters/advisory.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>New bank rules, made simple</p></li>
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="energy" data-title="Selling a ₹699 course in 69 seconds" data-yt="8KGy-W0Il7A" data-pv="assets/previews/energy.mp4" aria-label="Play Selling a ₹699 course in 69 seconds"><img src="assets/posters/energy.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>Selling a ₹699 course in 69 seconds</p></li>
-      <li><button type="button" class="tile" style="--ar:9/16" data-work="client" data-title="A sales lesson in 11 seconds" data-yt="x0bXugX4fKg" data-pv="assets/previews/client.mp4" aria-label="Play A sales lesson in 11 seconds"><img src="assets/posters/client.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></button><p>A sales lesson in 11 seconds</p></li>
-    </ul>
-    <h3>Films and thumbnails</h3>
-    <ul class="grid">
-      <li><button type="button" class="tile" style="--ar:16/9" data-work="bankpo" data-title="Bank PO or SSC CGL? A 9-minute animated film" data-yt="XYNOnKoQyNs" data-pv="assets/previews/bankpo.mp4" aria-label="Play Bank PO or SSC CGL? A 9-minute animated film"><img src="assets/posters/bankpo.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>Bank PO or SSC CGL? A 9-minute animated film</p></li>
-      <li><button type="button" class="tile" style="--ar:16/9" data-work="litcity" data-title="Two pay raises, told as a city at night" data-yt="JXZO-OrMAGE" data-pv="assets/previews/litcity.mp4" aria-label="Play Two pay raises, told as a city at night"><img src="assets/posters/litcity.webp?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>Two pay raises, told as a city at night</p></li>
-      <li><button type="button" class="tile" style="--ar:16/9" data-work="ganpati" data-title="Amravati’s Ganpati, a 15-minute documentary" data-yt="8ETFrvZku5o" data-pv="assets/previews/ganpati.mp4" aria-label="Play Amravati’s Ganpati, a 15-minute documentary"><img src="assets/posters/ganpati.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>Amravati’s Ganpati, a 15-minute documentary</p></li>
-      <li><button type="button" class="tile" style="--ar:16/9" data-work="wedding" data-title="Inside a ₹1 crore wedding" data-yt="FLfUsi4Jfx4" data-pv="assets/previews/wedding.mp4" aria-label="Play Inside a ₹1 crore wedding"><img src="assets/posters/wedding.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>Inside a ₹1 crore wedding</p></li>
-      <li><button type="button" class="tile" style="--ar:16/9" data-work="ibps" data-title="IBPS Clerk thumbnail" data-img="assets/img/ibps-clerk-6.jpg" data-link="https://ibb.co/357fxsY0" aria-label="View IBPS Clerk thumbnail"><img src="assets/img/ibps-clerk-6.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>IBPS Clerk thumbnail</p></li>
-      <li><button type="button" class="tile" style="--ar:16/9" data-work="dhfl" data-title="DHFL scam thumbnail" data-img="assets/img/dhcl-scam.jpg" data-link="https://ibb.co/JRLmBMN0" aria-label="View DHFL scam thumbnail"><img src="assets/img/dhcl-scam.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>DHFL scam thumbnail</p></li>
-    </ul>
-  </dialog>
+    <section class="sec" id="work" aria-labelledby="h-work">
+      <div class="bar">
+        <h2 id="h-work">Pick one. <b>Press play.</b></h2>
+        <div class="filters" role="group" aria-label="Filter work">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="reels" aria-pressed="false">Reels</button>
+          <button type="button" data-filter="long" aria-pressed="false">Films</button>
+          <button type="button" data-filter="thumbs" aria-pressed="false">Thumbnails</button>
+        </div>
+      </div>
+      <div data-group="reels">
+        <div class="bar bar--s"><h3>Reels &amp; Shorts</h3><p>Ready in 3 to 4 working days, with 2 rounds of changes.</p></div>
+        <ul class="grid grid--v">
+          <li><button type="button" class="tile" style="--ar:9/16" data-work="policy" data-title="Bank commission, explained in 57 seconds" data-yt="hXdRMqRqCuk" data-pv="assets/previews/policy.mp4" aria-label="Play Bank commission, explained in 57 seconds"><img src="assets/posters/policy.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>Bank commission, explained in 57 seconds <span>0:57</span></p></li>
+          <li><button type="button" class="tile" style="--ar:9/16" data-work="tech" data-title="An AI workflow in 32 seconds" data-yt="ahJT6WyDSCA" data-pv="assets/previews/tech.mp4" aria-label="Play An AI workflow in 32 seconds"><img src="assets/posters/tech.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>An AI workflow in 32 seconds <span>0:32</span></p></li>
+          <li><button type="button" class="tile" style="--ar:9/16" data-work="keynote" data-title="A keynote, cut to 34 seconds" data-drive="1uTJ91jRIcFM4RYeFOO2IS2Oq5MTfx7CJ" data-pv="assets/previews/keynote.mp4" aria-label="Play A keynote, cut to 34 seconds"><img src="assets/posters/keynote.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>A keynote, cut to 34 seconds <span>0:34</span></p></li>
+          <li><button type="button" class="tile" style="--ar:9/16" data-work="advisory" data-title="New bank rules, made simple" data-yt="OmxXVyEqRWg" data-pv="assets/previews/advisory.mp4" aria-label="Play New bank rules, made simple"><img src="assets/posters/advisory.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>New bank rules, made simple <span>1:21</span></p></li>
+          <li><button type="button" class="tile" style="--ar:9/16" data-work="energy" data-title="Selling a ₹699 course in 69 seconds" data-yt="8KGy-W0Il7A" data-pv="assets/previews/energy.mp4" aria-label="Play Selling a ₹699 course in 69 seconds"><img src="assets/posters/energy.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>Selling a ₹699 course in 69 seconds <span>1:09</span></p></li>
+          <li><button type="button" class="tile" style="--ar:9/16" data-work="client" data-title="A sales lesson in 11 seconds" data-yt="x0bXugX4fKg" data-pv="assets/previews/client.mp4" aria-label="Play A sales lesson in 11 seconds"><img src="assets/posters/client.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>A sales lesson in 11 seconds <span>0:11</span></p></li>
+        </ul>
+      </div>
+      <div data-group="long">
+        <div class="bar bar--s"><h3>YouTube films</h3><p>Ready in 4 to 5 days, thumbnail included.</p></div>
+        <ul class="grid">
+          <li><button type="button" class="tile" style="--ar:16/9" data-work="bankpo" data-title="Bank PO or SSC CGL? A 9-minute animated film" data-yt="XYNOnKoQyNs" data-pv="assets/previews/bankpo.mp4" aria-label="Play Bank PO or SSC CGL? A 9-minute animated film"><img src="assets/posters/bankpo.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>Bank PO or SSC CGL? A 9-minute animated film <span>9:04</span></p></li>
+          <li><button type="button" class="tile" style="--ar:16/9" data-work="litcity" data-title="Two pay raises, told as a city at night" data-yt="JXZO-OrMAGE" data-pv="assets/previews/litcity.mp4" aria-label="Play Two pay raises, told as a city at night"><img src="assets/posters/litcity.webp?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>Two pay raises, told as a city at night <span>6:38</span></p></li>
+          <li><button type="button" class="tile" style="--ar:16/9" data-work="ganpati" data-title="Amravati’s Ganpati, a 15-minute documentary" data-yt="8ETFrvZku5o" data-pv="assets/previews/ganpati.mp4" aria-label="Play Amravati’s Ganpati, a 15-minute documentary"><img src="assets/posters/ganpati.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>Amravati’s Ganpati, a 15-minute documentary <span>14:51</span></p></li>
+          <li><button type="button" class="tile" style="--ar:16/9" data-work="wedding" data-title="Inside a ₹1 crore wedding" data-yt="FLfUsi4Jfx4" data-pv="assets/previews/wedding.mp4" aria-label="Play Inside a ₹1 crore wedding"><img src="assets/posters/wedding.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></button><p>Inside a ₹1 crore wedding <span>8:38</span></p></li>
+        </ul>
+      </div>
+      <div data-group="thumbs">
+        <div class="bar bar--s"><h3>Thumbnails</h3><p>Free with every long video.</p></div>
+        <ul class="grid">
+          <li><button type="button" class="tile" style="--ar:16/9" data-work="ibps" data-title="IBPS Clerk thumbnail" data-img="assets/img/ibps-clerk-6.jpg" data-link="https://ibb.co/357fxsY0" aria-label="View IBPS Clerk thumbnail"><img src="assets/img/ibps-clerk-6.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>IBPS Clerk thumbnail <a href="https://ibb.co/357fxsY0" target="_blank" rel="noopener">Open full master ↗</a></p></li>
+          <li><button type="button" class="tile" style="--ar:16/9" data-work="dhfl" data-title="DHFL scam thumbnail" data-img="assets/img/dhcl-scam.jpg" data-link="https://ibb.co/JRLmBMN0" aria-label="View DHFL scam thumbnail"><img src="assets/img/dhcl-scam.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></button><p>DHFL scam thumbnail <a href="https://ibb.co/JRLmBMN0" target="_blank" rel="noopener">Open full master ↗</a></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tint tools" id="tools" aria-labelledby="h-tools">
+      <h2 id="h-tools">Cut, animated and packaged <b>in one place.</b></h2>
+      <div class="trio">
+        <article class="tool">
+          <div class="tool__pic" data-pv="assets/previews/premiere.mp4"><img src="assets/stills/premiere.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+          <div class="tool__name"><span class="tool__app pr" aria-hidden="true">Pr</span><h3>Adobe Premiere Pro</h3></div>
+          <p class="tool__sub">Timeline Pacing &amp; Sound Mix</p>
+          <p>Tight A-roll cleanup, rhythm-locked cutdowns, multi-track dialogue levelling, B-roll assembly, and calibrated 4K master exports.</p>
+          <p class="tool__tags">YouTube Vlogs, Talking-Head Reels, Audio Mix</p>
+          <button type="button" class="plain" data-work="wedding" data-title="Inside a ₹1 crore wedding" data-yt="FLfUsi4Jfx4">See it in the wedding vlog</button>
+        </article>
+        <article class="tool">
+          <div class="tool__pic" data-pv="assets/previews/after-effects.mp4"><img src="assets/stills/after-effects.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+          <div class="tool__name"><span class="tool__app ae" aria-hidden="true">Ae</span><h3>Adobe After Effects</h3></div>
+          <p class="tool__sub">Motion Design &amp; Kinetic Typography</p>
+          <p>Syllable-timed typography, custom UI callout cards, speaker rotoscoping, depth zooms, and retention-focused motion graphics.</p>
+          <p class="tool__tags">Kinetic Type, UI Callouts, Rotoscoping</p>
+          <button type="button" class="plain" data-work="featured" data-title="Rebuilding from zero, in 76 seconds" data-yt="Hw-QpfJNj8M">See it in the finance reel</button>
+        </article>
+        <article class="tool">
+          <div class="tool__pic"><img src="assets/img/dhcl-scam.jpg" alt="" loading="lazy" decoding="async" style="object-position:60% 40%"></div>
+          <div class="tool__name"><span class="tool__app ps" aria-hidden="true">Ps</span><h3>Adobe Photoshop</h3></div>
+          <p class="tool__sub">Thumbnails &amp; Visual Packaging</p>
+          <p>Clean subject cutouts, atmospheric rim lighting, high-contrast typography, and tested 16:9 click hierarchy for YouTube browse feeds.</p>
+          <p class="tool__tags">16:9 Thumbnails, Compositing, Key Art</p>
+          <button type="button" class="plain" data-work="dhfl" data-title="DHFL scam thumbnail" data-img="assets/img/dhcl-scam.jpg" data-link="https://ibb.co/JRLmBMN0">See it in the DHFL thumbnail</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="process" aria-labelledby="h-process">
+      <h2 id="h-process">How we <b>work together.</b></h2>
+      <ol class="steps">
+        <li><span>1</span><b>Share footage</b><p>Send raw clips via Drive or Dropbox with your references and goal.</p></li>
+        <li><span>2</span><b>Review first cut</b><p>Watch the structured rough cut with motion and audio on Frame.io.</p></li>
+        <li><span>3</span><b>Timestamped notes</b><p>Pin exact frame revisions across two included feedback rounds.</p></li>
+        <li><span>4</span><b>Final masters</b><p>Download 4K exports, 9:16 reels, and matching 16:9 thumbnails.</p></li>
+      </ol>
+      <div class="packs">
+        <article class="pack">
+          <p class="pack__time">3 to 4 days <span>working-day turnaround</span></p>
+          <h3>Short-Form Reels</h3>
+          <ul><li>Talking-head cleanup &amp; hook pacing</li><li>Kinetic captions &amp; sound design</li><li>2 rounds of Frame.io revisions</li></ul>
+          <a class="btn" href="#contact" data-type="Short-Form Reels &amp; Shorts" data-length="Under 60 seconds">Inquire about Shorts</a>
+        </article>
+        <article class="pack">
+          <p class="pack__time">4 to 5 days <span>turnaround</span></p>
+          <h3>YouTube Long-Form</h3>
+          <ul><li>Narrative flow &amp; retention edits</li><li>After Effects graphics &amp; audio mix</li><li>Free 16:9 4K thumbnail + 2 revisions</li></ul>
+          <a class="btn" href="#contact" data-type="YouTube Long-Form Video" data-length="8–12+ minutes">Discuss Long-Form</a>
+        </article>
+        <article class="pack">
+          <p class="pack__time">Every week <span>ongoing pipeline</span></p>
+          <h3>Content Strategy &amp; Retainer</h3>
+          <ul><li>Topic hooks, packaging &amp; direction</li><li>Steady Shorts + Long-Form cadence</li><li>Direct priority communication</li></ul>
+          <a class="btn" href="#contact" data-type="Full Channel Retainer" data-length="">Plan a Retainer</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact on-ink" id="contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <div class="contact__in">
+          <div>
+            <h2 id="h-contact">Discuss a project.</h2>
+            <p class="lead">Share your raw footage link, format, and deadline. Or jump directly into a conversation using either link below.</p>
+            <ul class="ways">
+              <li><a href="https://wa.me/919421641610?text=Hi%20Yash,%20I'd%20like%20to%20discuss%20a%20video%20project" target="_blank" rel="noopener"><b>WhatsApp ↗</b><span>Opens a direct chat</span></a></li>
+              <li><a href="mailto:yashpkhalokar@gmail.com"><b>Email ↗</b><span>yashpkhalokar@gmail.com</span></a><button type="button" id="copyMail" data-copy="yashpkhalokar@gmail.com">Copy</button></li>
+            </ul>
+          </div>
+
+          <form class="form" id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="128afa25-dc06-4d15-9e3a-16521c170424">
+            <input type="hidden" name="subject" value="New Video Project Inquiry - Mr.khalokar">
+            <input type="hidden" name="from_name" value="Mr.khalokar">
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+            <div class="two">
+              <div class="f">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" required autocomplete="name" placeholder="Alex Morgan" aria-describedby="name-e" data-msg="Please enter your name.">
+                <span class="err" id="name-e"></span>
+              </div>
+              <div class="f">
+                <label for="contact_handle">Best way to reply</label>
+                <input id="contact_handle" name="contact_handle" type="text" required placeholder="Email, handle, or chat link" aria-describedby="contact_handle-e" data-msg="Please enter a way to reply to you.">
+                <span class="err" id="contact_handle-e"></span>
+              </div>
+              <div class="f">
+                <label for="project_type">Project type</label>
+                <select id="project_type" name="project_type" required aria-describedby="project_type-e" data-msg="Please select a project type.">
+                  <option value="" disabled selected>Select project type</option>
+                  <option>Short-Form Reels &amp; Shorts</option>
+                  <option>YouTube Long-Form Video</option>
+                  <option>Thumbnail &amp; Visual Packaging</option>
+                  <option>Content Strategy &amp; Channel Direction</option>
+                  <option>Full Channel Retainer</option>
+                </select>
+                <span class="err" id="project_type-e"></span>
+              </div>
+              <div class="f">
+                <label for="video_length">Video length</label>
+                <select id="video_length" name="video_length" required aria-describedby="video_length-e" data-msg="Please select a target video length.">
+                  <option value="" disabled selected>Select video length</option>
+                  <option value="Under 60 seconds">Under 60 seconds (Shorts / Reels)</option>
+                  <option>3–5 minutes</option>
+                  <option>8–12+ minutes</option>
+                  <option>Thumbnail or strategy only</option>
+                </select>
+                <span class="err" id="video_length-e"></span>
+              </div>
+            </div>
+            <div class="f">
+              <label for="footage_link">Raw footage or reference link (optional)</label>
+              <input id="footage_link" name="footage_link" type="url" inputmode="url" placeholder="https://drive.google.com/...">
+            </div>
+            <div class="f">
+              <label for="message">Project brief</label>
+              <textarea id="message" name="message" required placeholder="Tell me about your channel, deadline, and style references..." aria-describedby="message-e" data-msg="Please share a brief description of your project."></textarea>
+              <span class="err" id="message-e"></span>
+            </div>
+            <div class="send">
+              <button type="submit" class="btn" id="send">Send inquiry</button>
+              <button type="button" class="btn btn--line" id="sendWa">Send on WhatsApp</button>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <footer class="foot">
+          <p>© <span id="yr">2026</span> Mr.khalokar. Video Editing, Motion Design &amp; Content Strategy</p>
+          <nav aria-label="Footer">
+            <a href="#showcase">Showcase</a>
+            <a href="#work">Work</a>
+            <a href="#tools">Tools</a>
+            <a href="#process">Process</a>
+            <a href="#top">Back to top ↑</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+    </main>
 
   <dialog class="player" id="player" aria-labelledby="playerTitle">
     <div class="player__top">
