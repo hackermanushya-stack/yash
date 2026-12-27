@@ -19,7 +19,7 @@
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     $('#progress').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-    bar.classList.toggle('is-over', $('.nle').getBoundingClientRect().top > 70);
+    bar.classList.toggle('is-over', $('#results').getBoundingClientRect().top > 70);
     let cur = -1;
     parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
     if (scrollY >= max - 4) cur = parts.length - 1;
@@ -69,29 +69,27 @@
   $$('.tool__pic[data-pv]').forEach((p) => loops.observe(p));
 
   /* ---------- front page: one film, one timeline ----------
-     edit.mp4 holds five scenes back to back, colour in the top half and the cut-out matte in the bottom half.
-     WebGL joins the two, so the speakers stand free over the page. The timeline is the film's real clock. */
+     desk.mp4 holds the scenes back to back and plays in the monitor. The timeline is the film's real clock,
+     the two pictures beside it are the scenes that come next, and the page takes the colour of the scene. */
   const st = $('#stage1'), nle = $('#nle'), headEl = $('#nleHead'), timeEl = $('#nleTime'), nameEl = $('#nleName'), full = $('#nleFull'), playBtn = $('#nlePlay');
-  const FPS = 30, cells = $$('.nle__clip', nle);
-  const looks = [
-    ['#1f3dff', '#4a63ff', '#d8ff2e', 0], ['#2a0050', '#2a0050', '#e2c5ff', 0, 'grid'], ['#b00b14', '#d32a2f', '#ffffff', 0.3], ['#064a50', '#0d6a70', '#b6ff5c', 0.3], ['#cf3a00', '#ff6a2b', '#ffe14d', 0.264, '', 0.752],
-  ];
+  const FPS = 30, cells = $$('.nle__clip', nle), nexts = $$('.next', st), still = $('#heroFirst'), tint = $('meta[name=theme-color]');
   let sum = 0;
-  const scenes = cells.map((c, i) => { const n = +c.style.getPropertyValue('--n'), s = { from: sum, n, cell: c, look: looks[i] }; sum += n; return s; });
+  const scenes = cells.map((c) => { const n = +c.style.getPropertyValue('--n'), s = { from: sum, n, cell: c }; sum += n; return s; });
   const total = sum / FPS;
-  let scene = -1, wanted = !calm, heroSeen = true, scrub = false, pending = null, film = null, paint = null;
+  let scene = -1, wanted = !calm, heroSeen = true, scrub = false, pending = null, film = null;
   const pad = (n) => String(n).padStart(2, '0');
-  const sceneAt = (f) => { let i = scenes.findIndex((s) => f < s.from + s.n); return i < 0 ? scenes.length - 1 : i; };
+  const sceneAt = (f) => { const i = scenes.findIndex((s) => f < s.from + s.n); return i < 0 ? scenes.length - 1 : i; };
   function setScene(i, soft) {
     if (i === scene) return;
-    const first = scene < 0; scene = i;
-    const [field, frame, chip, , extra, wide] = scenes[i].look;
-    st.style.setProperty('--field', field); st.style.setProperty('--frame', frame); st.style.setProperty('--chip', chip); st.style.setProperty('--fw', wide || 0.856);
-    st.classList.toggle('has-grid', extra === 'grid'); st.classList.toggle('no-frame', extra === 'grid');
+    const first = scene < 0, d = scenes[i].cell.dataset; scene = i;
+    st.style.setProperty('--was', getComputedStyle(st).getPropertyValue('--field')); st.style.setProperty('--field', d.field); st.style.setProperty('--on', d.on);
+    bar.classList.toggle('is-bright', d.on !== '#fff'); tint.content = d.field;
     cells.forEach((c, k) => c.classList.toggle('is-on', k === i));
-    const src = byId[scenes[i].cell.dataset.work];
-    nameEl.textContent = src.dataset.title; full.dataset.work = src.dataset.work;
-    if (!first && !soft) { st.classList.remove('is-cut'); void st.offsetWidth; st.classList.add('is-cut'); }
+    nexts.forEach((b, k) => { const q = (i + k + 1) % scenes.length, c = scenes[q].cell.dataset; b.dataset.q = q; b.setAttribute('aria-label', `Jump to scene ${q + 1}: ${byId[c.work].dataset.title}`); $('img', b).src = c.still; });
+    if (!first && !still.hidden) still.src = d.still;
+    nameEl.textContent = byId[d.work].dataset.title; full.dataset.work = d.work;
+    st.classList.remove('is-cut');
+    if (!first && !soft) { void st.offsetWidth; st.classList.add('is-cut'); }
   }
   /* where the red line stands: inside the clip, so the small gaps between clips never shift it */
   function setClock(t) {
@@ -102,49 +100,26 @@
   }
   function show(t, soft) { setScene(sceneAt(Math.floor(t * FPS + 0.01)), soft); if (!scrub) setClock(t); }
 
-  function painter(canvas) {
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return null;
-    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const p = gl.createProgram();
-    gl.attachShader(p, make(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(p, make(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform float side;void main(){vec3 c=texture2D(t,vec2(v.x,min(v.y,.997)*.5)).rgb;float m=texture2D(t,vec2(v.x,max(v.y,.003)*.5+.5)).r;m=smoothstep(.05,.95,m);if(side>0.&&abs(v.x-.5)>side)m=0.;gl_FragColor=vec4(c*m,m);}'));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
-    gl.useProgram(p);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    const side = gl.getUniformLocation(p, 'side');
-    return (v, w) => { gl.uniform1f(side, w); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  }
-  function frame(t, soft) {
-    show(t, soft);
-    paint(film, scenes[scene].look[3]);
-    $('#heroFirst').hidden = true;
-  }
+  let drawn = 0;
+  function frame(t, soft) { drawn = performance.now(); show(t, soft); if (!still.hidden) { still.hidden = true; film.style.opacity = 1; } }
   const run = () => { if (!film) return; if (wanted && heroSeen && !scrub && !player.open && !document.hidden) film.play().catch(() => {}); else film.pause(); };
   function seek(t) {
-    pending = Math.max(0, Math.min(total - 0.04, t)); setClock(pending);
+    pending = Math.max(0, Math.min(total - 0.04, t)); setScene(sceneAt(pending * FPS + 0.01), scrub); setClock(pending);
     if (film && !film.seeking) { film.currentTime = pending; pending = null; }
-    else if (!film) setScene(sceneAt(pending * FPS), true);
   }
   function startHero() {
     if (saver) return;
-    paint = painter($('#heroCut'));
-    if (!paint) return;
     film = document.createElement('video');
     film.muted = true; film.loop = true; film.playsInline = true; film.preload = 'auto';
-    film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
-    film.style.cssText = 'position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
-    film.src = 'assets/hero/edit.mp4';
-    st.append(film);
+    film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1; film.style.opacity = 0;
+    film.src = 'assets/hero/desk.mp4';
+    $('#mon').append(film);
     const loop = film.requestVideoFrameCallback
       ? () => film.requestVideoFrameCallback((_, m) => { frame(m.mediaTime, scrub); loop(); })
       : () => requestAnimationFrame(() => { if (!film.paused && film.readyState > 1) frame(film.currentTime, scrub); loop(); });
     loop();
+    /* some browsers report no frames for a while; the clock then follows the film's own time */
+    film.addEventListener('timeupdate', () => { if (!film.paused && performance.now() - drawn > 500) frame(film.currentTime, scrub); });
     film.addEventListener('seeked', () => {
       if (!film.requestVideoFrameCallback) frame(film.currentTime, scrub);
       if (pending !== null) { const t = pending; pending = null; film.currentTime = t; }
@@ -174,6 +149,7 @@
     else if (e.key === ' ') { e.preventDefault(); setWanted(!wanted); }
   });
   playBtn.addEventListener('click', () => setWanted(!wanted));
+  nexts.forEach((b) => b.addEventListener('click', () => { const s = scenes[+b.dataset.q]; seek((s.from + 0.5) / FPS); }));
   document.addEventListener('visibilitychange', run);
   /* layers drift a little with the mouse, so the depth is felt */
   if (mouse && !calm) {
