@@ -3,7 +3,7 @@
 :root{
   color-scheme:only light;
   --paper:#f4f5f7; --ink:#0b0c12; --mute:#555a68; --line:#d2d6df;
-  --field:#ffc400; --was:#ffc400; --on:#0b0c12; --off:#fff;
+  --field:#1f3dff; --was:#1f3dff; --on:#fff; --off:#0b0c12;
   --gut:clamp(20px,3.2vw,56px);
   --ease:cubic-bezier(.22,.8,.24,1);
 }

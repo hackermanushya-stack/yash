@@ -38,6 +38,7 @@
   function run() {
     const on = wanted && seen && !document.hidden && !$('dialog[open]');
     cards.forEach((c, k) => { const v = $('video', c); if (v && k !== cur) v.pause(); });
+    if (on && !cards[cur].dataset.clip) film((cur + 1) % N);
     const v = on || $('video', cards[cur]) ? film(cur) : null;
     if (!v) return;
     v.muted = !sound;
@@ -342,7 +343,7 @@
   });
 
   /* ---------- start ---------- */
-  if (calm || saver) cards.forEach((c) => { if (c.dataset.clip) $('img', c).src = `assets/posters/${$('button', c).dataset.work}.webp`; });
+  if (calm || saver) cards.forEach((c) => { if (c.dataset.clip) $('img', c).src = `assets/posters/${$('button', c).dataset.work}.webp?v=2`; });
   paint(true); setWanted(wanted); requestAnimationFrame(tick);
   const shared = location.hash.match(/^#watch=([\w-]+)$/);
   if (shared && byId[shared[1]]) {
