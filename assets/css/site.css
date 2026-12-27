@@ -10,7 +10,7 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:69px;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:69px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -287,8 +287,9 @@ video.pv.on{opacity:1}
 }
 @media (max-width:620px){
   .nle__name{display:none}
-  .nle .btn{margin-left:auto}
-  .nle__bar{gap:12px}
+  .nle .btn{margin-left:auto;font-size:15px;padding-inline:13px;gap:8px}
+  .nle__bar{gap:10px}
+  .nle__time{font-size:17px;min-width:4.7em}
   .facts{grid-template-columns:1fr;gap:28px}
   .facts div{flex-direction:row-reverse;align-items:center;gap:16px}
   .facts dd{flex:0 0 2.35em;font-size:60px}
@@ -310,6 +311,11 @@ video.pv.on{opacity:1}
   .player__top{flex-wrap:wrap}
   .player__top h2{order:-1;flex:1 0 100%}
   .player__top [data-close]{margin-left:auto}
+}
+@media (max-width:350px){
+  .nle__time{display:none}
+  .top .btn{padding-inline:12px;font-size:15px}
+  .mark{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
