@@ -335,7 +335,7 @@ video.pv.on{opacity:1}
   .grid--v{grid-template-columns:repeat(2,1fr);gap:24px 12px}
   .grid--v p{font-size:16px}
   .tool{display:flex}
-  .tool__pic{aspect-ratio:16/10;min-height:0}
+  .tool__pic{align-self:stretch}
   .pack{display:block}
   .pack h3{margin-top:14px}
   .pack ul{margin-top:8px}
